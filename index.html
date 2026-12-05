@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="round" data-ground="sand" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>白箱 ShiroHako：汉化组与创作社团的轻松接力台</title>
+<meta name="description" content="白箱是面向汉化组、字幕组与多阶段创作社团的开源在线协作平台，支持自由编排并行工序，并通过 Webhook 与 OpenAPI 自动执行任意后续步骤。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="白箱 ShiroHako：汉化组与创作社团的轻松接力台">
+<meta property="og:description" content="把每一话拆成顺手的阶段与并行小格，交稿后还能自动触发任意后续处理流程。">
+<meta property="og:image" content="/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/art/mascot-run.webp" type="image/webp">
+<meta name="theme-color" content="#fffdf8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+
+<link rel="stylesheet" href="/kit/system.css">
+<link rel="stylesheet" href="/kit/ui/cards.css">
+<link rel="stylesheet" href="/kit/motion/motion.css">
+<link rel="stylesheet" href="/kit/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/kit/layout/layout.css">
+<link rel="stylesheet" href="/kit/diagrams/diagram.css">
+<link rel="stylesheet" href="/kit/icons/icon.css">
+<style>
+:root {
+  --p-bg: #fffdf8; --p-surface: #f7f1e5; --p-ink: #261d17; --p-muted: #6b5e54;
+  --p-accent: #c84d37; --p-accent-ink: #fffdf8; --p-action: #c84d37; --p-action-ink: #fffdf8;
+  --p-inv-bg: #261d17; --p-inv-surface: #332820; --p-inv-ink: #fffdf8; --p-inv-muted: #bfb4aa;
+  --p-inv-accent: #f09278; --p-inv-accent-ink: #261d17; --p-inv-action: #c84d37; --p-inv-action-ink: #fffdf8;
+  --font-display: "OutfitSub", "KuaiLeSub", "WenKaiSub", system-ui, sans-serif;
+  --font-text: "OutfitSub", "WenKaiSub", system-ui, sans-serif;
+  --font-mono: "DMMonoSub", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.02em;
+}
+</style>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/kit/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/kit/moments/moments.js">
+<link rel="modulepreload" href="/kit/moments/lib.js">
+<link rel="modulepreload" href="/kit/moments/line-carries-colour/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons pill, radius round
+     moments: line-carries-colour on #automation -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="#top">
+      <img class="brand-mascot" src="/art/mascot-run.webp" width="32" height="32" alt="">
+      白箱 ShiroHako
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item">
+        <a class="nav__link" href="#sandbox">试玩接力 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">协作模板</p>
+              <a href="#sandbox">漫画汉化<span>图源、双线翻译修图与嵌字</span></a>
+              <a href="#sandbox">轻小说双校<span>初翻、并行双校与成书统稿</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">扩展能力</p>
+              <a href="#automation">Webhook 信号推送<span>交稿自动跑任意后续步骤</span></a>
+              <a href="#automation">OpenAPI 开放接口<span>处理完自动把成品交回下一棒</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#features">日常省心</a></div>
+      <div class="nav__item"><a class="nav__link" href="#automation">后续自动化</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">常见问题</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--secondary btn--github" href="https://github.com/longlian-online/ShiroHako" target="_blank" rel="noreferrer" aria-label="前往 GitHub 开源仓库">
+        <img class="gh-ic" src="/kit/icons/github.svg" width="16" height="16" alt="">
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn--primary" href="#contact">联系接入</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>开源多阶段协作平台 · Apache-2.0</p>
+        <h1 id="hero-h">汉化组与创作社团的轻松接力台</h1>
+        <p class="hero__lead">把每一话拆成顺手的阶段与并行小格，谁接了、到哪一步一眼看清，交稿后还能自动跑完后续步骤。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#contact">联系接入</a>
+          <a class="btn btn--secondary" href="#sandbox">试玩互动接力</a>
+          <a class="btn btn--secondary btn--github" href="https://github.com/longlian-online/ShiroHako" target="_blank" rel="noreferrer">
+            <img class="gh-ic" src="/kit/icons/github.svg" width="16" height="16" alt="">
+            <span>开源仓库</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="/art/hero-parade.webp" alt="两只开心的小白箱推着装满原稿与场记板的小车传递接力棒" fetchpriority="high">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">进行中</span><span>第 14 话</span></div>
+          <div class="ly-float__title">翻译与修图双线并行推进</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="sandbox" style="--h: 1; --hm: 2" aria-labelledby="sandbox-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="sandbox-h">点一下小格，试推一话流程。 <span class="muted">并行工序交齐后，下一棒会自动亮起。</span></h2>
+      </div>
+      <div id="relay-app" class="relay-box" data-visual role="region" aria-label="交互式流程接力体验板"></div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="--h: 1; --hm: 2" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="features-h">进度、稿件与提醒都在一处。 <span class="muted">不用再翻群记录。</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4 m-nolift">
+          <h3>串行并行自由编排</h3>
+          <p>按社团习惯搭好阶段与并行节点；调整模板只影响新项目，进行中的话数不受干扰。</p>
+          <div class="panel panel--inset" data-visual>
+            <img src="/art/card-blocks-v2.webp" alt="神态从容的小白箱在木桌上安静排布串行与并行的流程卡片" loading="lazy">
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <h3>稿件在线预览与留痕</h3>
+          <p>文档、压缩包与音视频网页直看，每次交稿、打回与重交都有完整版本记录。</p>
+          <div class="panel panel--inset" data-visual>
+            <img src="/art/card-preview-v2.webp" alt="戴着耳机的小白箱安静翻看画稿与整齐归档的历史版本盒" loading="lazy">
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <h3>多组独立，多端顺手</h3>
+          <p>一个账号随时切换不同社团空间，互不串台；电脑排坑统筹，手机也能随时领活审稿。</p>
+          <div class="panel panel--inset" data-visual>
+            <img src="/art/card-clubs-v2.webp" alt="几只神态放松的小白箱各自在桌边用电脑和平板安静协作" loading="lazy">
+          </div>
+        </article>
+        <article class="card span-12 notify-strip m-nolift">
+          <div class="notify-strip__copy">
+            <span class="notify-strip__kicker">内建双通道通知</span>
+            <h3>站内信与邮件自动提醒</h3>
+            <p>轮到接棒、稿件打回或任务指派时自动触达，不在线也不漏单，省去群里反复催稿。</p>
+          </div>
+          <div class="notify-strip__channels">
+            <div class="notify-ch">
+              <span class="notify-ch__icon"><img src="/kit/icons/ui-bell.svg" width="18" height="18" alt=""></span>
+              <div>
+                <strong>站内信实时提醒</strong>
+                <span>未读汇总一目了然，点开直达对应话数与工序小格。</span>
+              </div>
+            </div>
+            <div class="notify-ch">
+              <span class="notify-ch__icon"><img src="/kit/icons/ui-mail.svg" width="18" height="18" alt=""></span>
+              <div>
+                <strong>邮件通知不漏单</strong>
+                <span>不在工作台也能第一时间收到节点动态，支持按需开关。</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="automation" aria-labelledby="auto-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="auto-h">交稿自动触发后续步骤。 <span class="muted">Webhook 送出信号，OpenAPI 写回成品。</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6 m-nolift">
+          <h3>想接什么后续动作都行</h3>
+          <p>不局限于群聊通知——自动压制视频、打包电子书、核对术语表或异地冷备都能串进流程。</p>
+          <div class="panel panel--inset panel--dg" data-visual>
+            <div class="dg" data-icon-base="/kit/icons" data-diagram>
+              <script type="application/json">{"layout":"lanes","curve":"curve","ground":"dots","alt":"白箱阶段交稿通过后，Webhook 自动并行触发视频压制转码、电子书打包与异地冷备归档。","motion":{"cycle":3.4},"input":{"label":"交稿通过","icon":"ui:check"},"core":{"label":"Webhook","icon":"ui:zap"},"lanes":[{"label":"压制转码","icon":"si:ffmpeg","done":true},{"label":"打包成书","icon":"ui:book","done":true},{"label":"异地冷备","icon":"ui:cloud","done":true}]}</script>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row span-6 m-nolift">
+          <h3>事件推送与双向回写</h3>
+          <p>节点状态一变就主动发出通知，外部脚本处理完还能凭个人密钥直接交回下一格。</p>
+          <div class="panel panel--inset panel--dg" data-visual>
+            <div class="dg" data-icon-base="/kit/icons" data-dg-still data-diagram>
+              <script type="application/json">{"layout":"sync","ground":"dots","size":"card","alt":"白箱任务与外部脚本通过 Webhook 推送事件、OpenAPI 凭个人密钥写回成品并解锁下一棒。","motion":{"cycle":3.4},"left":{"label":"白箱任务","icon":"ui:box","meta":"工序","rows":[{"label":"阶段交稿","meta":"触发"},{"label":"下载原稿","meta":"拉取"},{"label":"解锁下棒","meta":"通过"}]},"link":{"label":"OpenAPI","icon":"ui:refresh-cw"},"right":{"label":"外部脚本","icon":"ui:terminal","meta":"密钥","rows":[{"label":"收到信号","meta":"Hook"},{"label":"自动处理","meta":"容器"},{"label":"交回成品","meta":"写回"}]}}</script>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="faq" style="--h: 1; --hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-h">常见问题。 <span class="muted">适用团队、后续脚本与自托管。</span></h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>只能给漫画汉化组用吗？</h3>
+          <p>不止漫画。只要按「企划 → 分集项目 → 多阶段工序」接力，轻小说、字幕组、同人游戏和文档团队都能按习惯搭模板。</p>
+        </div>
+        <div class="faq-card">
+          <h3>Webhook 只能用来接群机器人吗？</h3>
+          <p>完全不是。任何能收 HTTP 请求的脚本都能接——比如交稿后自动跑视频压制、排书打包或备份网盘，跑完再调 OpenAPI 自动交掉下一棒。</p>
+        </div>
+        <div class="faq-card">
+          <h3>中途改了模板，已开坑的项目会乱吗？</h3>
+          <p>不会。每个分集项目在创建时都会拍下当时的流程快照，后续调整模板只影响新项目，正在推进的任务稳稳保持原样。</p>
+        </div>
+        <div class="faq-card">
+          <h3>手机上在群里点开也能用吗？</h3>
+          <p>可以。桌面端与手机浏览器都做了完整适配，收到站内信或邮件提醒后点开就能看进度、接任务、预览稿件或打回微调。</p>
+        </div>
+        <div class="faq-card">
+          <h3>怎么建立我们组自己的空间？</h3>
+          <p>采用邀请码建组，让每个社团的协作桌面安静独立。直接在下方复制 QQ 联系，备注组名即可领取建组码。</p>
+        </div>
+        <div class="faq-card">
+          <h3>可以自己部署到社团服务器吗？</h3>
+          <p>可以。白箱基于 Apache-2.0 协议完全开源，提供完整的前后端源码与容器编排配置，随时支持私有化自托管。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">想把组搬进白箱？加个 QQ 聊聊</h2>
+        <div class="qq-ticket">
+          <img class="brand-mascot" src="/art/mascot-run.webp" width="32" height="32" alt="">
+          <span>联系 QQ：</span>
+          <strong id="qq-number-text" class="qq-ticket__num">3474790137</strong>
+          <button type="button" class="relay-mini-btn" data-copy-qq><span id="qq-copy-label">复制 QQ 号</span></button>
+        </div>
+        <p id="qq-tip-text" class="qq-ticket__tip">添加时备注「白箱 + 社团或汉化组名称」即可获取建组邀请码</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#contact" data-copy-qq>联系接入</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">
+            <img class="brand-mascot" src="/art/mascot-run.webp" width="32" height="32" alt="">
+            白箱 ShiroHako
+          </a>
+          <p class="footer__lede">面向多阶段创作与汉化社团的开源在线接力平台。</p>
+        </div>
+        <div class="span-3 start-7 footer__col">
+          <h3>页面导航</h3>
+          <ul>
+            <li><a href="#sandbox">试玩接力</a></li>
+            <li><a href="#features">日常省心</a></li>
+            <li><a href="#automation">后续自动化</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="span-3 footer__col">
+          <h3>开源与交流</h3>
+          <ul>
+            <li><a class="footer-gh-link" href="https://github.com/longlian-online/ShiroHako" target="_blank" rel="noreferrer"><img class="gh-ic" src="/kit/icons/github.svg" width="15" height="15" alt=""><span>GitHub 开源仓库</span></a></li>
+            <li>Apache-2.0 开源协议</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 白箱 ShiroHako</span>
+        <span>Apache-2.0 Open Source</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/kit/system.js"></script>
+<script type="module" src="/kit/layout/layout.js"></script>
+<script type="module" src="/kit/diagrams/mount.js"></script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

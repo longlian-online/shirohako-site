@@ -1,0 +1,8 @@
+node_modules
+dist
+.font-cache
+.taste-skill
+.edgeone
+.DS_Store
+*.local
+tsconfig.tsbuildinfo
