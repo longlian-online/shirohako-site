@@ -1,4 +1,5 @@
 import "./playful.css";
+import { trackSiteEvent, type SiteCtaPosition } from "./analytics";
 import { SITE_CONFIG } from "./siteConfig";
 
 type SlotStatus = "pending" | "claimed" | "completed";
@@ -179,6 +180,7 @@ function mountRelayBoard(): void {
     const presetAttr = btn.dataset.preset;
     if (presetAttr) {
       activeId = presetAttr;
+      trackSiteEvent("site_sandbox_action", { preset: activeId, action: "switch_tab" });
       const p = PRESETS.find((x) => x.id === activeId) ?? PRESETS[0];
       feedMsg = `已切换到「${p.episode}」，点任意小格试试看！`;
       render();
@@ -190,6 +192,7 @@ function mountRelayBoard(): void {
     const slots = state[preset.id] ?? preset.slots;
 
     if (tool === "reset") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "reset" });
       state[preset.id] = preset.slots.map((s) => ({ ...s }));
       feedMsg = `已把「${preset.episode}」恢复到初始状态。`;
       render();
@@ -197,6 +200,7 @@ function mountRelayBoard(): void {
     }
 
     if (tool === "copy") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "copy_roster" });
       const lines = [
         preset.episode,
         ...slots.filter((s) => s.assignee).map((s) => `${s.name}：${s.assignee}`),
@@ -219,14 +223,17 @@ function mountRelayBoard(): void {
     if (!target) return;
 
     if (act === "claim") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "claim" });
       target.status = "claimed";
       target.assignee = "你";
       feedMsg = `你接下了「${target.name}」，准备好就能一键交稿！`;
     } else if (act === "abandon") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "abandon" });
       target.status = "pending";
       target.assignee = null;
       feedMsg = `「${target.name}」已放回空缺状态，其他小伙伴可以来接。`;
     } else if (act === "submit") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "submit" });
       target.status = "completed";
       const allDone = slots.every((s) => s.status === "completed");
       const stageDone = slots
@@ -244,6 +251,7 @@ function mountRelayBoard(): void {
         feedMsg = `「${target.name}」已交稿（${target.output}），同时自动发出了 Webhook 信号。`;
       }
     } else if (act === "reject") {
+      trackSiteEvent("site_sandbox_action", { preset: preset.id, action: "reject" });
       target.status = "claimed";
       feedMsg = `「${target.name}」已打回微调，后续阶段会安全收起等待重交。`;
     }
@@ -266,6 +274,8 @@ function mountQqCopy(): void {
 
   document.querySelectorAll<HTMLElement>("[data-copy-qq]").forEach((el) => {
     el.addEventListener("click", () => {
+      const source = el.tagName.toLowerCase() === "a" ? "closing_cta" : "ticket_button";
+      trackSiteEvent("site_qq_copy", { source });
       void navigator.clipboard?.writeText(SITE_CONFIG.qqNumber).catch(() => {});
       const labelEl = document.getElementById("qq-copy-label");
       if (labelEl) {
@@ -279,5 +289,25 @@ function mountQqCopy(): void {
   });
 }
 
+function resolvePosition(el: HTMLElement): SiteCtaPosition {
+  if (el.closest("header")) return "nav";
+  if (el.closest("footer")) return "footer";
+  return "hero";
+}
+
+function mountCtaAnalytics(): void {
+  document.addEventListener("click", (ev) => {
+    const anchor = (ev.target as HTMLElement | null)?.closest("a");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href") ?? "";
+    if (href === "#contact") {
+      trackSiteEvent("site_contact_click", { position: resolvePosition(anchor) });
+    } else if (href.includes("github.com/longlian-online/")) {
+      trackSiteEvent("site_github_click", { position: resolvePosition(anchor) });
+    }
+  });
+}
+
 mountRelayBoard();
 mountQqCopy();
+mountCtaAnalytics();
